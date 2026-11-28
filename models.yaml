@@ -15,12 +15,12 @@ models:
     context: 8192
     notes: "Slower, more honest. Current default."
 
-  qwen25-7b:
+  qwen3-8b-long:
     backend: ollama
-    name: hf.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M
+    name: qwen3:8b
     tools: true
-    context: 8192
-    notes: "From Hugging Face (bartowski GGUF)."
+    context: 32768
+    notes: "Same 8B model, 4x context, for long PDFs. ~10 GB VRAM."
 
   # Hugging Face GGUF example (Lesson 6):
   # gemma3-12b:

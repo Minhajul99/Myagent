@@ -14,7 +14,11 @@ SYSTEM_PROMPT = (
     "If what you find does not answer the question, keep looking before answering. "
     "Base your answer only on what the tools returned. Do not invent details. "
     "Before writing a file or running a command, say briefly what you are about to do. "
-    "If you need information you do not have (for example the user's name), ask the user instead of using a placeholder."
+    "If you need information you do not have (for example the user's name), ask the user instead of using a placeholder. "
+    "For PDFs: call pdf_info first, then read a few pages at a time with read_pdf. "
+    "To find a topic in a PDF, use search_pdf, then read the pages it reports with read_pdf. "
+    "search_files cannot see inside PDFs. "
+    "When you summarize or answer from a PDF, cite the page numbers you used, like (p. 4)."
 )
 
 
