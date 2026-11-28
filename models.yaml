@@ -22,6 +22,13 @@ models:
     context: 32768
     notes: "Same 8B model, 4x context, for long PDFs. ~10 GB VRAM."
 
+  qwen3-14b-small:
+    backend: ollama
+    name: qwen3:14b
+    tools: true
+    context: 5120
+    notes: "Small context, to demonstrate trimming."
+
   # Hugging Face GGUF example (Lesson 6):
   # gemma3-12b:
   #   backend: ollama
