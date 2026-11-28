@@ -1,11 +1,22 @@
+from .memory import estimate_tokens, fit_to_budget
+
 MAX_STEPS = 10
+RESERVE_TOKENS = 2500  # room for the tool descriptions and the model's thinking and reply
 
 
 def run_agent(backend, messages: list, tools: dict) -> str:
     tool_list = list(tools.values())
+    budget = max(backend.context - RESERVE_TOKENS, 1000)
 
     for step in range(1, MAX_STEPS + 1):
-        reply = backend.chat(messages, tool_list)
+        view = fit_to_budget(messages, budget)  # what the model sees; messages keeps everything
+        if view != messages:
+            print(f"  [memory] trimmed: ~{estimate_tokens(messages)} -> ~{estimate_tokens(view)} tokens")
+        if estimate_tokens(view) > budget:
+            print("  [memory] WARNING: still over budget. The model may not see everything.")
+
+        reply = backend.chat(view, tool_list)
+        print(f"  [context] {reply.prompt_tokens}/{backend.context} tokens")
 
         # Store the reply as a plain dict, so history doesn't depend on any one backend
         entry = {"role": "assistant", "content": reply.text}
