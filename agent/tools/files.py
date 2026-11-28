@@ -30,7 +30,7 @@ def read_file(path: str) -> str:
 
 
 def search_files(text: str, path: str = ".") -> str:
-    """Search every file in a workspace folder for a word or phrase. Returns file name, line number and the matching line.
+    """Search the plain-text files in a workspace folder for a word or phrase. Returns file name, line number and the matching line. Does NOT search PDF files: use search_pdf for those.
 
     Args:
         text: The word or phrase to search for (case-insensitive).
@@ -40,10 +40,13 @@ def search_files(text: str, path: str = ".") -> str:
         folder = safe_path(path)
     except SandboxError as e:
         return f"error: {e}"
-    hits = []
+    hits, pdfs = [], []
     for name in os.listdir(folder):
         full = folder / name
         if not full.is_file():
+            continue
+        if full.suffix.lower() == ".pdf":
+            pdfs.append(name)  # PDF text is compressed, so a plain-text search would miss it
             continue
         try:
             with open(full, encoding="utf-8", errors="replace") as f:
@@ -52,7 +55,10 @@ def search_files(text: str, path: str = ".") -> str:
                         hits.append(f"{name}:{i}: {line.strip()}")
         except OSError:
             continue
-    return "\n".join(hits[:50]) or "no matches"
+    result = "\n".join(hits[:50]) or "no matches in text files"
+    if pdfs:
+        result += f"\n[NOT searched: {', '.join(pdfs)}. Use search_pdf on each PDF before saying something is absent.]"
+    return result
 
 
 def write_file(path: str, content: str) -> str:
