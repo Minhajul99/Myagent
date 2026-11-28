@@ -1,0 +1,5 @@
+from .files import list_dir, read_file, search_files, write_file
+from .shell import run_command
+
+# name the model uses -> real function. To add a tool: write it, then add it here.
+TOOLS = {f.__name__: f for f in (list_dir, read_file, search_files, write_file, run_command)}

@@ -1,0 +1,30 @@
+default: qwen3-14b
+
+models:
+  qwen3-8b:
+    backend: ollama
+    name: qwen3:8b
+    tools: true
+    context: 8192
+    notes: "Fast. Weak at multi-step search (Lesson 3)."
+
+  qwen3-14b:
+    backend: ollama
+    name: qwen3:14b
+    tools: true
+    context: 8192
+    notes: "Slower, more honest. Current default."
+
+  qwen25-7b:
+    backend: ollama
+    name: hf.co/bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M
+    tools: true
+    context: 8192
+    notes: "From Hugging Face (bartowski GGUF)."
+
+  # Hugging Face GGUF example (Lesson 6):
+  # gemma3-12b:
+  #   backend: ollama
+  #   name: hf.co/unsloth/gemma-3-12b-it-GGUF:Q4_K_M
+  #   tools: unknown
+  #   context: 8192
