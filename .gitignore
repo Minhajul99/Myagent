@@ -1,4 +1,5 @@
 workspace/
+chats/
 __pycache__/
 *.pyc
 .venv/
