@@ -13,10 +13,10 @@ Current status of the project. `plan.md` describes the design; this file records
 
 - [x] 2026-11-29: write `README.md`
 - [ ] Follow the README run and test commands to check them
+  - 2026-11-29: the PDF example and `--chats` worked; the test commands are still to run
 
 ## Next
 
-- [ ] Commit and push Lesson 10 (code tested 2026-11-27: `history_check` passed, a chat survived a restart), `fetch_page`, `--no-web` and the README. Lesson 9 is committed but not pushed
 - [ ] Test `fetch_page` (Obscura was not found on `PATH`)
 
 ## Backlog
@@ -30,7 +30,7 @@ Current status of the project. `plan.md` describes the design; this file records
 ## Known issues
 
 - Small models sometimes stop after reading one file, or invent details.
-- `search_pdf` matches word forms literally: "hubs" does not match "hub", so related pages can be missed.
+- `search_pdf` matches singular and plural only: irregular plurals ("matrices") and other word forms can be missed.
 - Page citations can be off by a page. Check them.
 - Trimmed history is invisible to the model, so long documents need a larger context.
 - Saved chats in `chats/` are unencrypted text and include file contents. Never commit them.
@@ -57,3 +57,7 @@ Current status of the project. `plan.md` describes the design; this file records
 - [x] 2026-11-27, Lesson 9: history trimming (commit `90fb0e8`); `memory_check` 9/9 and trimming demo passed
 - [x] 2026-11-29: keep `fetch_page` (`agent/tools/web.py`)
 - [x] 2026-11-29: `--no-web` option; the startup tool list was checked with each flag combination
+- [x] 2026-11-29, Lesson 10: saved and resumable chats; `history_check` 12/12 and a chat survived a restart (tested 2026-11-27)
+- [x] 2026-11-29: pushed Lessons 9 and 10, `fetch_page`, `--no-web` and the README. The Lesson 10 code and `--no-web` are in commit `0e151dd`, although its message says `docs`
+- [x] 2026-11-29: converted `README.md` from UTF-16 to UTF-8 so Git shows its changes as text
+- [x] 2026-11-29: `search_pdf` matches singular and plural; `pdf_search_check` 12/12, and "hubs authorities" now finds pages 21 to 25 of `lecture.pdf` (was 21 and 22). Not yet tried in a chat
