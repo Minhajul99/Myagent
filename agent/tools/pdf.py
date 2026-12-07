@@ -17,6 +17,25 @@ def _normalize(text: str) -> str:
     return unicodedata.normalize("NFKC", text).lower()
 
 
+def _forms(word: str) -> set:
+    """The word plus its singular or plural, so "hubs" also finds "hub". Irregular plurals are not covered."""
+    forms = {word}
+    if len(word) > 4 and word.endswith("ies"):
+        forms.update({word[:-3] + "y", word[:-1]})  # authorities -> authority, movies -> movie
+    elif len(word) > 4 and word.endswith(("sses", "xes", "ches", "shes")):
+        forms.add(word[:-2])  # classes -> class
+    elif len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        forms.add(word[:-1])  # hubs -> hub
+    elif len(word) > 2 and word.endswith("y") and word[-2] not in "aeiou":
+        forms.add(word[:-1] + "ies")  # authority -> authorities
+    # Other plurals need nothing extra: "hub" is already inside "hubs"
+    return forms
+
+
+def _has(word: str, text: str) -> bool:
+    return any(form in text for form in _forms(word))
+
+
 def pdf_info(path: str) -> str:
     """Get basic info about a PDF in the workspace: number of pages and title. Call this before reading a PDF.
 
@@ -36,7 +55,7 @@ def search_pdf(path: str, text: str) -> str:
 
     Args:
         path: PDF file path, relative to the workspace.
-        text: One or a few keywords (case-insensitive). A page matches only if it contains all of them.
+        text: One or a few keywords (case-insensitive; singular and plural both match). A page matches only if it contains all of them.
     """
     words = _normalize(str(text)).split()
     if not words:
@@ -52,11 +71,12 @@ def search_pdf(path: str, text: str) -> str:
         if not raw.strip():
             empty += 1
             continue
-        found = sum(word in _normalize(raw) for word in words)
+        page_text = _normalize(raw)
+        found = sum(_has(word, page_text) for word in words)
         if found == len(words):
-            lines = [line.strip() for line in raw.splitlines() if any(w in _normalize(line) for w in words)]
+            lines = [line.strip() for line in raw.splitlines() if any(_has(w, _normalize(line)) for w in words)]
             hits.append(f"page {n}: " + " | ".join(lines[:2])[:150])
-        elif found and any(len(w) > 3 and w in _normalize(raw) for w in words):
+        elif found and any(len(w) > 3 and _has(w, page_text) for w in words):
             partial.append(str(n))  # short words such as "and" do not count on their own
 
     note = f"\n[{empty} page(s) have no extractable text and were not searched.]" if empty else ""
