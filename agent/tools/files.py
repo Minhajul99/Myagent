@@ -1,4 +1,6 @@
+import difflib
 import os
+from pathlib import Path
 
 from .safety import confirm
 from .sandbox import SandboxError, safe_path
@@ -61,6 +63,35 @@ def search_files(text: str, path: str = ".") -> str:
     return result
 
 
+def _lines(text: str) -> list:
+    # Split on newlines only: splitlines() would also split on a lone \r and hide it from the preview
+    lines = text.replace("\r\n", "\n").split("\n")
+    return lines[:-1] if lines and lines[-1] == "" else lines
+
+
+def write_preview(full: Path, content: str) -> str:
+    """What the user sees before approving a write: the whole new file, or for an existing file the changes."""
+    new_lines = _lines(content)
+    if not full.exists():
+        body = "\n".join(f"{n:4} | {line}" for n, line in enumerate(new_lines, 1)) or "(empty file)"
+        return (
+            f"create file {full} ({len(content)} characters, {len(new_lines)} lines)\n"
+            f"  ----- full content -----\n{body}\n  ------------------------"
+        )
+    try:
+        old = full.read_text(encoding="utf-8", errors="replace")
+    except OSError as e:
+        old = f"(could not read the current file: {e})"
+    if old == content:
+        return f"OVERWRITE {full} with identical content (no changes)"
+    diff = difflib.unified_diff(_lines(old), new_lines, "current", "new", lineterm="", n=2)
+    body = "\n".join(diff) or "(only line endings or the final newline change)"
+    return (
+        f"OVERWRITE existing file {full} ({len(old)} -> {len(content)} characters)\n"
+        f"  ----- changes: '-' removed, '+' added -----\n{body}\n  ------------------------"
+    )
+
+
 def write_file(path: str, content: str) -> str:
     """Write text to a file in the workspace. Creates the file, or overwrites it if it already exists.
 
@@ -72,12 +103,9 @@ def write_file(path: str, content: str) -> str:
         full = safe_path(path)
     except SandboxError as e:
         return f"error: {e}"
-    verb = "OVERWRITE existing file" if full.exists() else "create file"
-    preview = content if len(content) <= 800 else content[:800] + "\n... (truncated)"
-    denied = confirm(
-        f"{verb} {full} ({len(content)} characters)\n"
-        f"  ----- content -----\n{preview}\n  -------------------"
-    )
+    if full.is_dir():
+        return f"error: {path} is a folder"
+    denied = confirm(write_preview(full, content))
     if denied:
         return denied
     try:

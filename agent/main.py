@@ -5,6 +5,7 @@ from .config import list_models, load_model_config
 from .history import list_chats, load_chat, new_chat_name, save_chat
 from .loop import run_agent
 from .tools import TOOLS
+from .tools.safety import visible
 from .tools.sandbox import set_workspace
 
 SYSTEM_PROMPT = (
@@ -96,7 +97,7 @@ def main():
         if not user_input:
             continue
         messages.append({"role": "user", "content": user_input})
-        print(f"\nagent> {run_agent(backend, messages, tools)}")
+        print(f"\nagent> {visible(run_agent(backend, messages, tools))}")
         try:
             save_chat(chat_name, messages)  # after every finished turn
         except OSError as e:

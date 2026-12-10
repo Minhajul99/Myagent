@@ -82,7 +82,7 @@ Check the cited pages. The model can be wrong.
 | `list_dir` | List a workspace folder | No |
 | `read_file` | Read a text file (first 8,000 characters) | No |
 | `search_files` | Search text files (not PDFs) | No |
-| `write_file` | Create or overwrite a file | Yes |
+| `write_file` | Create or overwrite a file (shows full text or a diff first) | Yes |
 | `pdf_info` | Page count and title of a PDF | No |
 | `search_pdf` | Find the pages that mention words | No |
 | `read_pdf` | Read a range of PDF pages | No |
@@ -116,7 +116,7 @@ To add a model:
 - **`run_command` is not sandboxed.** It runs with your user permissions. Read every command before you type `y`, or start with `--no-shell`.
 - **`fetch_page` sends the address to a website.** An address can carry file contents out, so read it before you approve, or start with `--no-web`. `--no-shell` does not turn this tool off.
 - Files and web pages can contain text that tries to give the model instructions.
-- The write preview shows only the first 800 characters. Open long files after writing them.
+- Before a write you see the whole new file, or for an existing file a diff of what changes. Hidden control characters in the preview are shown as escapes such as `\x1b`.
 - Saved chats in `chats/` are unencrypted and include file contents. Git ignores `chats/` and `workspace/`.
 - The older lesson scripts in the project root have no sandbox.
 
@@ -128,6 +128,7 @@ To add a model:
 | `python -m tests.memory_check` | History trimming | No |
 | `python -m tests.history_check` | Saving and loading chats | No |
 | `python -m tests.pdf_search_check` | PDF search matches singular and plural | No |
+| `python -m tests.write_preview_check` | Full write preview and diff | No |
 | `python -m tests.tool_call_check --model qwen3-8b` | The model calls tools correctly | Yes |
 
 ## Project layout

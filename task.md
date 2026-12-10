@@ -9,9 +9,11 @@ Current status of the project. `plan.md` describes the design; this file records
 
 ---
 
-## Now
+## Now: Lesson 12 (full write preview)
 
-- (nothing yet: proposed Lesson 12 is the full write preview, first Backlog item)
+- [x] 2026-12-10: show the whole new file, or a diff for an overwrite; make control characters visible; `write_preview_check` 13/13
+- [x] 2026-12-10: chat test with `qwen3-14b`: 40-line file shown in full; the overwrite diff showed only item 10 changing
+- [x] 2026-12-10: the `agent>` reply also goes through `visible()`, so a reply cannot send escape codes to the terminal
 
 ## Next
 
@@ -19,7 +21,6 @@ Current status of the project. `plan.md` describes the design; this file records
 
 ## Backlog
 
-- [ ] Show the full content, not an 800-character preview, before approving a write
 - [ ] Update `plan.md` to match the current code
 - [ ] OCR for scanned PDF pages
 - [ ] Backend for OpenAI-compatible servers (LM Studio, llama.cpp)
