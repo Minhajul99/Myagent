@@ -23,7 +23,7 @@ Local Agent/
 │   ├── backends/
 │   │   ├── base.py         ← Backend interface: chat(messages, tools) -> reply
 │   │   ├── ollama_backend.py
-│   │   └── openai_compat.py  ← (future) LM Studio, llama.cpp server, vLLM
+│   │   └── openai_backend.py ← LM Studio, llama.cpp server, vLLM (Lesson 13)
 │   └── tools/
 │       ├── __init__.py     ← tool registry
 │       ├── files.py        ← list_dir, read_file, write_file
@@ -78,9 +78,9 @@ models:
   #   source: local-gguf
   #   tools: unknown
 
-  # --- Future: non-Ollama server (LM Studio, llama.cpp) ---
+  # --- Non-Ollama server (LM Studio, llama.cpp); added in Lesson 13 ---
   # lmstudio-model:
-  #   backend: openai_compat
+  #   backend: openai
   #   base_url: http://localhost:1234/v1
   #   name: <model id shown by the server>
   #   tools: unknown
@@ -99,7 +99,7 @@ class Backend:
 ```
 
 - `ollama_backend.py` — wraps `ollama.chat(...)`. Covers Ollama-library models, Hugging Face GGUF and local GGUF.
-- `openai_compat.py` — (future) talks to any OpenAI-compatible server. Covers LM Studio, llama.cpp `server`, vLLM (WSL).
+- `openai_backend.py` — talks to any OpenAI-compatible server over HTTP. Covers LM Studio, llama.cpp `server`, vLLM (WSL). Tool descriptions are built from the Python functions by `schema.py`.
 
 ### 2.3 Fallback for models without tool support
 
@@ -144,7 +144,7 @@ If a model is marked `tools: false`, the backend switches to **prompted JSON mod
 - [ ] Add tools for that job (e.g. search inside files, PDF reading, web fetch)
 - [ ] Save chat history to disk; trim old messages when context fills
 - [ ] Lock file tools to a working folder (sandbox)
-- [ ] (Optional) `openai_compat.py` backend for LM Studio or llama.cpp
+- [x] `openai_backend.py` for LM Studio or llama.cpp (Lesson 13)
 
 ---
 
@@ -161,4 +161,4 @@ If a model is marked `tools: false`, the backend switches to **prompted JSON mod
 
 - Main use case for the agent (drives which tools to add in Phase 4).
 - Default model after the Phase 3 comparison.
-- Whether to add a non-Ollama backend at all.
+- ~~Whether to add a non-Ollama backend at all.~~ Added in Lesson 13.

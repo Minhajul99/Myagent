@@ -4,9 +4,9 @@ from .base import Backend, Reply, ToolCall
 
 
 class OllamaBackend(Backend):
-    def __init__(self, name: str, context: int = 4096, options: dict | None = None):
-        self.name = name
-        self.options = {"num_ctx": context, **(options or {})}
+    def __init__(self, cfg: dict):
+        self.name = cfg["name"]
+        self.options = {"num_ctx": cfg.get("context", 4096), **(cfg.get("options") or {})}
         self.context = self.options["num_ctx"]
 
     def chat(self, messages: list, tools: list) -> Reply:

@@ -9,11 +9,10 @@ Current status of the project. `plan.md` describes the design; this file records
 
 ---
 
-## Now: Lesson 12 (full write preview)
+## Now: Lesson 13 (OpenAI-compatible backend)
 
-- [x] 2026-12-10: show the whole new file, or a diff for an overwrite; make control characters visible; `write_preview_check` 13/13
-- [x] 2026-12-10: chat test with `qwen3-14b`: 40-line file shown in full; the overwrite diff showed only item 10 changing
-- [x] 2026-12-10: the `agent>` reply also goes through `visible()`, so a reply cannot send escape codes to the terminal
+- [x] 2026-12-10: `backend: openai` (`openai_backend.py`, `schema.py`); `openai_backend_check` 14/14; `tool_call_check --model qwen3-8b-openai` 9/9 through Ollama's `/v1`; a two-question PDF chat worked. The Ollama backend still passes after the refactor
+- [ ] Try it with LM Studio or llama.cpp `llama-server` (neither is installed)
 
 ## Next
 
@@ -23,7 +22,6 @@ Current status of the project. `plan.md` describes the design; this file records
 
 - [ ] Update `plan.md` to match the current code
 - [ ] OCR for scanned PDF pages
-- [ ] Backend for OpenAI-compatible servers (LM Studio, llama.cpp)
 - [ ] Prompted-JSON fallback for models without tool support
 
 ## Known issues
@@ -61,3 +59,4 @@ Current status of the project. `plan.md` describes the design; this file records
 - [x] 2026-11-29: converted `README.md` from UTF-16 to UTF-8 so Git shows its changes as text
 - [x] 2026-12-10, Lesson 11: README written (2026-11-29) and checked. PDF example and `--chats` worked; `sandbox_check` 7/7, `memory_check` 9/9, `history_check` 12/12, `pdf_search_check` 12/12, `tool_call_check --model qwen3-8b` 9/9 (`100% GPU`). Install steps not re-run on a clean PC
 - [x] 2026-11-29: `search_pdf` matches singular and plural; `pdf_search_check` 12/12, and "hubs authorities" now finds pages 21 to 25 of `lecture.pdf` (was 21 and 22). Not yet tried in a chat
+- [x] 2026-12-10, Lesson 12: full write preview, or a diff for an overwrite; control characters shown as escapes in prompts and replies; `write_preview_check` 13/13; chat test with `qwen3-14b` passed (commit `a201218`)

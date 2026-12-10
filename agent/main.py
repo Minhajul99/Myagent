@@ -49,7 +49,7 @@ def main():
 
     if args.list:
         for key, m in list_models().items():
-            print(f"{key:12} backend={m['backend']:8} name={m['name']:45} tools={m.get('tools')}")
+            print(f"{key:16} backend={m['backend']:8} name={m['name']:45} tools={m.get('tools')}")
         return
 
     if args.chats:

@@ -101,6 +101,7 @@ Models are defined in `models.yaml`.
 | `qwen3-8b` | `qwen3:8b` | 8,192 | Faster, less reliable |
 | `qwen3-8b-long` | `qwen3:8b` | 32,768 | Long documents (about 10 GB VRAM) |
 | `qwen3-14b-small` | `qwen3:14b` | 5,120 | Demonstrates history trimming |
+| `qwen3-8b-openai` | `qwen3:8b` | 4,096 | Same model through Ollama's OpenAI-compatible API |
 
 To add a model:
 
@@ -109,6 +110,13 @@ To add a model:
 3. Test it: `python -m tests.tool_call_check --model <key>`.
 4. Set `tools:` to the result.
 5. After loading it, check that `ollama ps` shows `100% GPU`.
+
+### Other model servers
+
+`backend: openai` works with any server that offers an OpenAI-style `/v1/chat/completions` endpoint, such as LM Studio, llama.cpp `llama-server` (start it with `--jinja` for tool calls) or vLLM. Set `base_url` to the server's `/v1` address and `name` to the model id the server shows. `models.yaml` has commented examples.
+
+- `context` must match the context size set on the server. This backend cannot change it. Ollama's `/v1` endpoint uses 4,096 tokens.
+- A cloud API also works, with `api_key_env` naming the environment variable that holds the key. Never put the key itself in `models.yaml`. A model that is not on `localhost` receives your chats and file contents, and the agent prints a note saying so.
 
 ## Safety
 
@@ -129,6 +137,7 @@ To add a model:
 | `python -m tests.history_check` | Saving and loading chats | No |
 | `python -m tests.pdf_search_check` | PDF search matches singular and plural | No |
 | `python -m tests.write_preview_check` | Full write preview and diff | No |
+| `python -m tests.openai_backend_check` | Tool descriptions and message format for OpenAI-style servers | No |
 | `python -m tests.tool_call_check --model qwen3-8b` | The model calls tools correctly | Yes |
 
 ## Project layout
@@ -140,7 +149,7 @@ agent/
   memory.py      trims history to fit the context
   history.py     saves and loads chats
   config.py      reads models.yaml
-  backends/      model servers (Ollama)
+  backends/      model servers (Ollama, OpenAI-compatible)
   tools/         file, PDF, shell and web tools, plus the sandbox
 tests/           checks listed above
 models.yaml      model list

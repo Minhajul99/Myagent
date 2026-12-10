@@ -6,28 +6,58 @@ models:
     name: qwen3:8b
     tools: true
     context: 8192
-    notes: "Fast. Weak at multi-step search (Lesson 3)."
+    notes: Fast. Weak at multi-step search (Lesson 3).
 
   qwen3-14b:
     backend: ollama
     name: qwen3:14b
     tools: true
     context: 8192
-    notes: "Slower, more honest. Current default."
+    notes: Slower, more honest. Current default.
 
   qwen3-8b-long:
     backend: ollama
     name: qwen3:8b
     tools: true
     context: 32768
-    notes: "Same 8B model, 4x context, for long PDFs. ~10 GB VRAM."
+    notes: Same 8B model, 4x context, for long PDFs. ~10 GB VRAM.
 
   qwen3-14b-small:
     backend: ollama
     name: qwen3:14b
     tools: true
     context: 5120
-    notes: "Small context, to demonstrate trimming."
+    notes: Small context, to demonstrate trimming.
+
+  # OpenAI-compatible servers (Lesson 13). base_url is the server's /v1 address.
+  # context must match the server's own setting: this backend cannot change it.
+  qwen3-8b-openai:
+    backend: openai
+    name: qwen3:8b
+    base_url: http://localhost:11434/v1
+    tools: true
+    context: 4096
+    notes: Same model through Ollama's OpenAI-compatible API. Tests the openai backend.
+
+  # LM Studio example (start its server first; name is the model id LM Studio shows):
+  # lmstudio-model:
+  #   backend: openai
+  #   name: qwen3-8b
+  #   base_url: http://localhost:1234/v1
+  #   tools: unknown
+  #   context: 8192
+  #
+  # llama.cpp example (llama-server -m model.gguf --jinja -c 8192 --port 8080):
+  # llamacpp-model:
+  #   backend: openai
+  #   name: local
+  #   base_url: http://localhost:8080/v1
+  #   tools: unknown
+  #   context: 8192
+  #
+  # A cloud API also works. It sends your chats and files off this PC.
+  # The key is read from the environment variable named here, never written in this file:
+  #   api_key_env: OPENAI_API_KEY
 
   # Hugging Face GGUF example (Lesson 6):
   # gemma3-12b:
