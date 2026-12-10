@@ -9,11 +9,9 @@ Current status of the project. `plan.md` describes the design; this file records
 
 ---
 
-## Now: Lesson 11 (README)
+## Now
 
-- [x] 2026-11-29: write `README.md`
-- [ ] Follow the README run and test commands to check them
-  - 2026-11-29: the PDF example and `--chats` worked; the test commands are still to run
+- (nothing yet: proposed Lesson 12 is the full write preview, first Backlog item)
 
 ## Next
 
@@ -60,4 +58,5 @@ Current status of the project. `plan.md` describes the design; this file records
 - [x] 2026-11-29, Lesson 10: saved and resumable chats; `history_check` 12/12 and a chat survived a restart (tested 2026-11-27)
 - [x] 2026-11-29: pushed Lessons 9 and 10, `fetch_page`, `--no-web` and the README. The Lesson 10 code and `--no-web` are in commit `0e151dd`, although its message says `docs`
 - [x] 2026-11-29: converted `README.md` from UTF-16 to UTF-8 so Git shows its changes as text
+- [x] 2026-12-10, Lesson 11: README written (2026-11-29) and checked. PDF example and `--chats` worked; `sandbox_check` 7/7, `memory_check` 9/9, `history_check` 12/12, `pdf_search_check` 12/12, `tool_call_check --model qwen3-8b` 9/9 (`100% GPU`). Install steps not re-run on a clean PC
 - [x] 2026-11-29: `search_pdf` matches singular and plural; `pdf_search_check` 12/12, and "hubs authorities" now finds pages 21 to 25 of `lecture.pdf` (was 21 and 22). Not yet tried in a chat
